@@ -15,7 +15,7 @@ const SearchExercises = ({ setExercises, bodyPart, setBodyPart }) => {
         setBodyParts(['all', ...bodyPartsData]);
       } catch (error) {
         console.error('Error fetching body parts:', error);
-        setBodyParts(['all']);
+        setBodyParts(['all', 'back', 'cardio', 'chest', 'lower arms', 'lower legs', 'neck', 'shoulders', 'upper arms', 'upper legs', 'waist']);
       }
     };
 
@@ -23,30 +23,26 @@ const SearchExercises = ({ setExercises, bodyPart, setBodyPart }) => {
   }, []);
 
   const handleSearch = async () => {
-    if (search !== '') {
+    if (search.trim() !== '') {
       try {
         const exercisesData = await fetchData('https://exercisedb.p.rapidapi.com/exercises', exerciseOptions);
-
         const searchedExercises = exercisesData.filter(
           (item) => item.name.toLowerCase().includes(search)
             || item.target.toLowerCase().includes(search)
             || item.equipment.toLowerCase().includes(search)
             || item.bodyPart.toLowerCase().includes(search),
         );
-
         window.scrollTo({ top: 1800, left: 100, behavior: 'smooth' });
-
         setSearch('');
         setExercises(searchedExercises);
       } catch (error) {
-        console.error('Error fetching exercises:', error);
-        alert('API key invalid ya RapidAPI account mein issues hain. Check console!');
+        console.error('Error searching exercises:', error);
+        alert('Unable to search exercises. Please check your API key.');
       }
     }
   };
 
   return (
-    // Stack => Stack is a container component for arranging elements vertically or horizontally [one dimensional].
     <Stack alignItems="center" mt="37px" justifyContent="center" p="20px">
       <Typography fontWeight={700} sx={{ fontSize: { lg: '44px', xs: '30px' } }} mb="49px" textAlign="center">
         Awesome Exercises You <br /> Should Know
@@ -58,7 +54,6 @@ const SearchExercises = ({ setExercises, bodyPart, setBodyPart }) => {
           sx={{ input: { fontWeight: '700', border: 'none', borderRadius: '4px' }, width: { lg: '1170px', xs: '350px' }, backgroundColor: '#fff', borderRadius: '40px' }}
           value={search}
           onChange={(e) => setSearch(e.target.value.toLowerCase())}
-          // search ki value == anything written in search bar
           placeholder="Search Exercises"
           type="text"
         />

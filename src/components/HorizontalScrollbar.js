@@ -35,10 +35,8 @@ const HorizontalScrollbar = ({ data, setBodyPart, bodyPart, isBodyParts }) => (
         itemId={item.id || item}
         title={item.id || item}
         m="0 40px"
-      // top and bottom = 0px    left and right = 40px
       >
-
-        {/* if [isBodyParts] was passed then it means BodyPart component was called else ExerciseCard component was called */}
+        {/* if [isBodyParts] was passed, then BodyPart was rendered; otherwise ExerciseCard was rendered */}
         {isBodyParts ? <BodyPart item={item} setBodyPart={setBodyPart} bodyPart={bodyPart} /> : <ExerciseCard exercise={item} />}
       </Box>
     ))}

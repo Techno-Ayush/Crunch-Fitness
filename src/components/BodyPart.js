@@ -8,7 +8,6 @@ const BodyPart = ({ item, setBodyPart, bodyPart }) => (
     alignItems="center"
     justifyContent="center"
     className="bodyPart-card"
-    // different style for bodyPart which is currently selected [boderTop is extra for the selected bodyPart]
     sx={{
       borderTop: bodyPart === item ? '4px solid #FF2625' : '',
       background: '#fff',
@@ -18,7 +17,6 @@ const BodyPart = ({ item, setBodyPart, bodyPart }) => (
       cursor: 'pointer',
       gap: '47px',
     }}
-    // Move downwards to exercise section
     onClick={() => {
       setBodyPart(item);
       window.scrollTo({ top: 1800, left: 100, behavior: 'smooth' });
@@ -26,16 +24,9 @@ const BodyPart = ({ item, setBodyPart, bodyPart }) => (
   >
     <img src={Icon} alt="dumbbell" style={{ width: '40px', height: '40px' }} />
 
-    <Typography
-      fontSize="24px"
-      fontWeight="bold"
-      fontFamily="Alegreya"
-      color="#3A1212"
-      textTransform="capitalize"
-    >
+    <Typography fontSize="24px" fontWeight="bold" fontFamily="Alegreya" color="#3A1212" textTransform="capitalize">
       {item}
     </Typography>
-
   </Stack>
 );
 

@@ -15,10 +15,7 @@ const Exercises = ({ exercises, setExercises, bodyPart }) => {
 
   useEffect(() => {
     const fetchExercisesData = async () => {
-      try {
-        setIsLoading(true);
-        setError('');
-        let exercisesData = [];
+      let exercisesData = [];
 
         if (bodyPart === 'all') {
           exercisesData = await fetchData('https://exercisedb.p.rapidapi.com/exercises', exerciseOptions);
@@ -26,14 +23,7 @@ const Exercises = ({ exercises, setExercises, bodyPart }) => {
           exercisesData = await fetchData(`https://exercisedb.p.rapidapi.com/exercises/bodyPart/${bodyPart}`, exerciseOptions);
         }
 
-        setExercises(exercisesData);
-      } catch (err) {
-        console.error('Error fetching exercises:', err);
-        setError('Failed to load exercises. Please check your API key.');
-        setExercises([]);
-      } finally {
-        setIsLoading(false);
-      }
+      setExercises(exercisesData);
     };
 
     fetchExercisesData();
@@ -50,29 +40,7 @@ const Exercises = ({ exercises, setExercises, bodyPart }) => {
     window.scrollTo({ top: 1800, behavior: 'smooth' });
   };
 
-  if (isLoading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return (
-      <Box sx={{ mt: { lg: '109px', xs: '50px' }, p: '20px' }}>
-        <Typography variant="h4" color="error" sx={{ fontSize: { lg: '44px', xs: '30px' }, mb: '46px' }}>
-          {error}
-        </Typography>
-      </Box>
-    );
-  }
-
-  if (currentExercises.length === 0) {
-    return (
-      <Box sx={{ mt: { lg: '109px', xs: '50px' }, p: '20px' }}>
-        <Typography variant="h4" sx={{ fontSize: { lg: '44px', xs: '30px' }, mb: '46px' }}>
-          No exercises found for this category.
-        </Typography>
-      </Box>
-    );
-  }
+  if (currentExercises.length == 0) return <Loader />;
 
   return (
     <Box id="exercises" sx={{ mt: { lg: '109px', xs: '50px' }, p: '20px' }}>
